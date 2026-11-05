@@ -20,7 +20,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23070707'/%3E%3Ctext x='50' y='50' font-family='monospace' font-size='48' font-weight='bold' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3ESP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20260824a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261031a">
+<link rel="stylesheet" href="assets/css/zoom.css?v=20261031a">
 <style>
 :root{--cyan:#00E5FF;--cyan-dim:rgba(0,229,255,0.10);--cyan-border:rgba(0,229,255,0.18);--white:#F0F0F0;--grey:#666;--grey-dim:#242424;--bg:#070707;--bg-card:#0c0c0c;--magenta:#FF006E}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}::selection{background:var(--cyan);color:#000}html{scroll-behavior:smooth}
@@ -48,7 +49,7 @@ nav{position:fixed;top:0;left:0;right:0;padding:18px 56px;display:flex;justify-c
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.025) 1px,transparent 1px);background-size:52px 52px}
 .hero-content{position:relative}
 .hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(76px,10vw,138px);line-height:0.86;letter-spacing:-0.025em;text-transform:uppercase}
-.hero-title .outline{-webkit-text-stroke:1.5px rgba(240,240,240,0.25);color:transparent;display:block}
+.hero-title .outline{-webkit-text-stroke:2px var(--cyan);color:transparent;display:block}
 .hero-sub{margin-top:22px;max-width:620px;font-size:17px;line-height:1.8;color:rgba(240,240,240,0.58)}
 .hero-meta{position:relative;align-self:end;justify-self:end;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--grey);letter-spacing:0.12em;text-transform:uppercase;line-height:2.2;text-align:right}
 .gallery-wrap{padding:150px 80px}
@@ -81,7 +82,7 @@ nav{position:fixed;top:0;left:0;right:0;padding:18px 56px;display:flex;justify-c
 .footer-bottom{position:relative;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 34px}
 .footer-bottom-copy{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--grey);letter-spacing:0.1em;text-transform:uppercase}
 @media (max-width:1100px){.hero{grid-template-columns:1fr;gap:18px}.hero-meta{justify-self:start;text-align:left}.gallery-grid{grid-template-columns:repeat(2,1fr)}.footer-main{grid-template-columns:1fr;gap:14px}.footer-stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.footer-stamp{min-width:0}}
-@media (max-width:760px){nav{padding:14px 22px}.nav-center{display:none}.hero,.gallery-wrap{padding-left:24px;padding-right:24px}.divider{margin:0 24px}.gallery-grid{grid-template-columns:1fr}.document-footer{margin:0 24px}.footer-main{padding:22px}.footer-bottom{padding:12px 22px;flex-direction:column;align-items:flex-start}.footer-stamps{grid-template-columns:1fr}.footer-identity{font-size:36px}}
+@media (max-width:760px){nav{padding:14px 22px}.nav-center{display:none}.hero,.gallery-wrap{padding-left:var(--page-gutter);padding-right:var(--page-gutter)}.divider{margin:0 var(--page-gutter)}.gallery-grid{grid-template-columns:1fr}.document-footer{margin:0 var(--page-gutter)}.footer-main{padding:22px}.footer-bottom{padding:12px 22px;flex-direction:column;align-items:flex-start}.footer-stamps{grid-template-columns:1fr}.footer-identity{font-size:36px}}
 .photos-page .hero{min-height:76svh;grid-template-columns:minmax(0,1fr);align-content:end;padding-top:144px;padding-bottom:80px}
 .photos-page .hero-sub{max-width:54ch;color:rgba(240,240,240,.7);font-size:17px;line-height:1.65}
 .photos-page .gallery-wrap{padding-top:112px;padding-bottom:112px}
@@ -98,6 +99,40 @@ nav{position:fixed;top:0;left:0;right:0;padding:18px 56px;display:flex;justify-c
 @media(max-width:760px){.photos-page .hero{padding-top:120px!important;padding-bottom:64px!important}.photos-page .gallery-wrap{padding-top:80px!important;padding-bottom:80px!important}.photo-bento{grid-template-columns:1fr;margin-top:32px}.photo-bento-card,.photo-bento-card.hero-card,.photo-bento-card.wide{grid-column:auto;min-height:224px;padding:24px}.photo-bento-card.hero-card{min-height:320px}}
 ::-webkit-scrollbar{width:2px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--cyan-border)}
 </style>
+<style>
+/* ===== Round 2026-10-24: shared page gutter (nav ↔ content edges) ===== */
+:root { --page-gutter: 80px; }
+@media (max-width: 760px) { :root { --page-gutter: 24px; } }
+nav { padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+@media (max-width: 768px) {
+  nav { padding-left: var(--page-gutter) !important; padding-right: var(--page-gutter) !important; }
+  body:not([data-project-page]):not(.about-page):not(.contact-page) .hero { padding-left: var(--page-gutter) !important; padding-right: var(--page-gutter) !important; }
+}
+</style>
+<style>
+/* =====================================================================
+   mobile-standard 2026-10-31 (audit PART 3) — <=768px only.
+   Values come from assets/css/tokens.css so nothing can drift.
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* nav inline padding on every page */
+  nav { padding-inline: var(--page-gutter) !important; }
+
+  /* hero / H2 / H3 tokens */
+  h1.hero-title { font-size: var(--type-hero) !important; line-height: 1.06 !important; letter-spacing: -0.02em !important; }
+  h2 { font-size: var(--type-h2) !important; line-height: 1.15 !important; letter-spacing: -0.025em !important; }
+  h3 { font-size: var(--type-h3) !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
+
+  /* body / secondary */
+  .hero-sub { font-size: var(--type-body) !important; line-height: var(--body-lh) !important; }
+  p { line-height: var(--body-lh) !important; } /* bento copy was 27.2px lh on 16px */
+
+  /* eyebrow / mono labels */
+  .section-label { font-size: var(--type-mono) !important; font-weight: 500 !important; letter-spacing: 0.1em !important; }
+  .photo-bento-index { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+}
+</style>
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261031a">
 </head>
 <body class="photos-page">
 <div id="cursor-dot"></div><div id="cursor-ring"></div><div class="scanlines"></div>
@@ -197,6 +232,7 @@ nav{position:fixed;top:0;left:0;right:0;padding:18px 56px;display:flex;justify-c
 </footer>
 
 <script src="assets/js/main.js?v=20260824a"></script>
+<script src="assets/js/zoom.js?v=20261027a"></script>
 <script>
 const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
 if(dot&&ring){

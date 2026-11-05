@@ -22,9 +22,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&family=Barlow:wght@300;400;500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261024a">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261031a">
   <link rel="stylesheet" href="../assets/css/missions.css">
-<link rel="stylesheet" href="../assets/css/zoom.css?v=20261027a">
+<link rel="stylesheet" href="../assets/css/zoom.css?v=20261031a">
   <style>
     :root {
       --space-8: 8px;
@@ -2474,7 +2474,41 @@
 #s1 .reflection-body p + p { margin-top: var(--space-16) !important; }
 #s1 .data-table { margin-top: var(--space-24) !important; }
 @media (max-width: 768px) { #s1 { scroll-margin-top: calc(var(--nav-h) + var(--space-16)); } }
-</style></head>
+</style><style>
+/* =====================================================================
+   mobile-standard 2026-10-31 (audit PART 3) — <=768px only.
+   Values come from assets/css/tokens.css so nothing can drift.
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* nav inline padding on every page */
+  nav { padding-inline: var(--page-gutter) !important; }
+
+  /* hero / H2 / H3 tokens */
+  h1.hero-title { font-size: var(--type-hero) !important; line-height: 1.06 !important; letter-spacing: -0.02em !important; }
+  body[data-project-page] h2.section-heading, body[data-project-page] h2.cta-heading { font-size: var(--type-h2) !important; line-height: 1.15 !important; letter-spacing: -0.025em !important; }
+  h3.finding-title, h3.decision-title, h3.step-title, h3.ba-title { font-size: var(--type-h3) !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
+
+  /* body / secondary */
+  p.text-sm, p.section-subtitle, p.finding-body, p.step-body, p.body-text, p.shop-comparison-copy, li { font-size: var(--type-body) !important; line-height: var(--body-lh) !important; }
+
+  /* mono labels / tags / captions */
+  .hero-label, .meta-label { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+  .meta-value { font-size: var(--type-secondary) !important; }
+  .section-label { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+  .cta-label { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+  .finding-label, .finding-stat-desc, .decision-caption { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+  .ba-tag, .cf-tag { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+
+  /* comparison controls (10px chips -> 12px) */
+  .shop-comparison-tab, .shop-mobile-state-button { font-size: var(--type-mono) !important; }
+
+  /* CTAs */
+  .back-link { min-height: var(--cta-height-compact) !important; padding: 0 var(--cta-padding-x-compact) !important; font-size: var(--cta-font-size) !important; }
+  .cta-btn { min-height: var(--cta-height) !important; padding: 0 var(--cta-padding-x) !important; font-size: var(--cta-font-size) !important; }
+}
+</style>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261031a">
+</head>
 
 <body data-project-page data-project="ather-shop">
   <div id="cursor-dot"></div>

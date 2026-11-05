@@ -20,9 +20,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23070707'/%3E%3Ctext x='50' y='50' font-family='monospace' font-size='48' font-weight='bold' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3ESP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/styles.css?v=20261024a">
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261031a">
 <link rel="stylesheet" href="../assets/css/missions.css">
-<link rel="stylesheet" href="../assets/css/zoom.css?v=20261027a">
+<link rel="stylesheet" href="../assets/css/zoom.css?v=20261031a">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -498,7 +498,45 @@ body[data-project-page] .document-footer,.document-footer{margin-left:var(--page
 #s1 .reflection-body p + p { margin-top: var(--space-16) !important; }
 #s1 .data-table { margin-top: var(--space-24) !important; }
 @media (max-width: 768px) { #s1 { scroll-margin-top: calc(var(--nav-h) + var(--space-16)); } }
-</style></head>
+</style><style>
+/* =====================================================================
+   mobile-standard 2026-10-31 (audit PART 3) — <=768px only.
+   Values come from assets/css/tokens.css so nothing can drift.
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* nav inline padding on every page */
+  nav { padding-inline: var(--page-gutter) !important; }
+
+  /* m01 overflow fix: span-12 items + gap-8 inflate the track by 11 x 32px gaps
+     (min 352px) at 360px. Spanning 1 / -1 on the single mobile track removes the
+     internal gaps; desktop (>768) keeps the 12-column template unchanged. */
+  .grid [class*="col-span-"] { grid-column: 1 / -1 !important; }
+
+  /* hero / H2 / H3 tokens */
+  h1.hero-title { font-size: var(--type-hero) !important; line-height: 1.06 !important; letter-spacing: -0.02em !important; }
+  body[data-project-page] h2.section-heading { font-size: var(--type-h2) !important; line-height: 1.15 !important; letter-spacing: -0.025em !important; }
+  h2.cta-heading { font-size: var(--type-h2) !important; line-height: 1.15 !important; letter-spacing: -0.025em !important; }
+  h3 { font-size: var(--type-h3) !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
+  /* diagram hint captions carry a Tailwind text-[9px] utility class */
+  figcaption[class*="text-[9"] { font-size: var(--type-mono) !important; line-height: 1.35 !important; }
+
+  /* body / secondary (was 14px narrative copy) */
+  p.text-sm, p.section-subtitle, p.context-intro, p.body-text, .reflection-body p { font-size: var(--type-body) !important; line-height: var(--body-lh) !important; }
+
+  /* mono labels / captions (9px phone-labels and figcaptions go to 12px) */
+  .hero-label, .meta-label { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+  .meta-value { font-size: var(--type-secondary) !important; }
+  .section-label { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+  .cta-label { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+  figcaption.phone-label, figure figcaption { font-size: var(--type-mono) !important; letter-spacing: 0.1em !important; }
+
+  /* CTAs */
+  .back-link { min-height: var(--cta-height-compact) !important; padding: 0 var(--cta-padding-x-compact) !important; font-size: var(--cta-font-size) !important; }
+  .cta-btn { min-height: var(--cta-height) !important; padding: 0 var(--cta-padding-x) !important; font-size: var(--cta-font-size) !important; }
+}
+</style>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261031a">
+</head>
 <body data-project-page data-project="phone-login">
 <div id="cursor-dot"></div><div id="cursor-ring"></div><div class="scanlines"></div>
 <nav id="nav">
