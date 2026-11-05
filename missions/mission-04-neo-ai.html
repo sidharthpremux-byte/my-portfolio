@@ -20,10 +20,49 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23070707'/%3E%3Ctext x='50' y='50' font-family='monospace' font-size='48' font-weight='bold' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3ESP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/styles.css?v=20261031a">
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261105a">
 <link rel="stylesheet" href="../assets/css/missions.css">
-<link rel="stylesheet" href="../assets/css/zoom.css?v=20261031a">
+<link rel="stylesheet" href="../assets/css/zoom.css?v=20261105a">
 <style>
+    /* ==========================================================================
+       inline token block (was assets/css/tokens.css) — pasted per-page so every
+       page is self-contained: works with NO shared token file.
+       Placed at the top of the page's own <style> and hardened with !important
+       so the page's own later :root values can never override the mobile
+       standard. Everything is inside the mobile media query: desktop >768 is
+       untouched and keeps its previous values.
+       ========================================================================== */
+    @media (max-width: 768px) {
+      :root {
+        /* gutter */
+        --page-gutter: clamp(20px, 4.2vw, 80px) !important;
+
+        /* typography */
+        --type-hero: 49px !important;      /* hero title: two lines at 390 on every page */
+        --type-h2: 36px !important;        /* section H2 (incl. CTA banner H2) */
+        --type-h3: 20px !important;        /* one H3 value on all pages */
+        --type-body: 16px !important;      /* body copy */
+        --body-lh: 1.7 !important;
+        --type-secondary: 14px !important; /* supporting copy / meta values */
+        --type-mono: 12px !important;      /* mono labels, eyebrows, tags, captions */
+        --type-section-label-ls: 0.1em !important;
+        --text-small: 12px !important;     /* legacy token consumed by styles.css mobile buckets */
+
+        /* CTA: two sizes only */
+        --cta-height: 48px !important;     /* default height */
+        --cta-padding-y: 0 !important;
+        --cta-padding-x: 24px !important;
+        --cta-font-size: 14px !important;
+        --cta-letter-spacing: 0.1em !important;
+        --cta-height-compact: 44px !important;  /* nav Menu, Back home, WIP close */
+        --cta-padding-x-compact: 16px !important;
+
+        /* tap targets */
+        --tap-min: 44px !important;
+        --tap-gap: 8px !important;
+      }
+    }
+
 :root{--cyan:#00E5FF;--cyan-dim:rgba(0,229,255,0.10);--cyan-border:rgba(0,229,255,0.2);--white:#F0F0F0;--grey:#777;--grey-dim:#2a2a2a;--bg:#070707;--bg-card:#0c0c0c;--bg-raised:#141414}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}::selection{background:var(--cyan);color:#000}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden}
@@ -187,7 +226,6 @@ nav { padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
   .wip-dialog-close { min-height: var(--cta-height-compact) !important; padding: 0 var(--cta-padding-x-compact) !important; font-size: var(--cta-font-size) !important; }
 }
 </style>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=20261031a">
 </head>
 <body data-project-page data-project="neo-ai">
 <div id="cursor-dot"></div><div id="cursor-ring"></div><div class="scanlines"></div>

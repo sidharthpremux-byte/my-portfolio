@@ -1,0 +1,234 @@
+/* ============================================================
+   Zoom viewer — shared by every page (no per-page copies)
+   Loaded as: assets/css/zoom.css?v=20261027a
+   Companion: assets/js/zoom.js?v=20261027a
+   ============================================================ */
+
+/* ---------- Trigger state (set by zoom.js) ---------- */
+
+img[data-zoomable] {
+  cursor: zoom-in;
+  position: relative; /* baseline shift only; layout-neutral */
+}
+
+img[data-zoomable]:focus-visible {
+  outline: 1px solid var(--cyan, #00E5FF);
+  outline-offset: 2px;
+}
+
+/* ---------- Per-image expand affordance ---------- */
+
+.zoom-hint {
+  position: absolute;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 7, 7, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  color: var(--cyan, #00E5FF);
+  cursor: zoom-in;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.zoom-hint svg {
+  display: block;
+  pointer-events: none;
+}
+
+/* Pointer devices: reveal while hovering or focusing the image */
+@media (hover: hover) {
+  img[data-zoomable]:hover + .zoom-hint,
+  img[data-zoomable]:focus-visible + .zoom-hint {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Touch devices: always visible */
+@media (hover: none), (pointer: coarse) {
+  .zoom-hint {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.zoom-hint:focus-visible {
+  outline: 1px solid var(--cyan, #00E5FF);
+  outline-offset: 2px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Full-screen viewer ---------- */
+
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* above lightbox (50) and nav */
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.zoom-overlay--open {
+  display: block;
+}
+
+.zoom-overlay--shown {
+  opacity: 1;
+}
+
+[data-zoom-noanim] .zoom-overlay,
+[data-zoom-noanim] .zoom-overlay *,
+[data-zoom-noanim] .zoom-hint {
+  transition: none !important;
+}
+
+.zoom-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.zoom-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s;
+}
+
+.zoom-canvas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 94vw;
+  max-height: 88vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.zoom-canvas img[data-zoom-loading="1"] {
+  opacity: 0;
+}
+
+/* ---------- Caption ---------- */
+
+.zoom-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 72px; /* clear of the -/+/RESET control row */
+  transform: translateX(-50%);
+  max-width: 86vw;
+  padding: 0 16px;
+  margin: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---------- Controls ---------- */
+
+.zoom-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 7, 7, 0.7);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.zoom-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.zoom-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 7, 7, 0.7);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.zoom-btn--reset {
+  width: auto;
+  padding: 0 14px;
+}
+
+.zoom-close:hover,
+.zoom-btn:hover,
+.zoom-hint:hover {
+  border-color: var(--cyan, #00E5FF);
+  color: var(--cyan, #00E5FF);
+}
+
+.zoom-close:focus-visible,
+.zoom-btn:focus-visible {
+  outline: 1px solid var(--cyan, #00E5FF);
+  outline-offset: 2px;
+}
+
+/* ---------- Scroll lock (set on <html> while viewer is open) ---------- */
+
+html[data-zoom-lock] {
+  overflow: hidden !important;
+}
+
+html[data-zoom-lock] body {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden !important;
+}
+
+/* ---------- Reduced motion: no animation anywhere ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-overlay,
+  .zoom-overlay *,
+  .zoom-hint {
+    transition: none !important;
+  }
+}
+
+/* ---------- Mobile 2026-10-31: nothing below 12px ---------- */
+
+@media (max-width: 768px) {
+  .zoom-btn {
+    font-size: 12px;
+  }
+}

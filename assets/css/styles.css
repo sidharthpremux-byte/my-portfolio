@@ -709,7 +709,7 @@ select:focus-visible,
   }
 
   .footer-stamp-sub {
-    font-size: 11px !important;
+    font-size: var(--text-small) !important;
     margin-top: 0 !important;
   }
 
@@ -1080,10 +1080,6 @@ body[data-project-page] .meta-value.accent {
   color: var(--cyan) !important;
 }
 
-body[data-project-page] .hero-title .outline {
-  -webkit-text-stroke-color: rgba(0, 229, 255, 0.42) !important;
-}
-
 body[data-project-page] .project-scroll-progress {
   background: linear-gradient(90deg, #007987 0%, var(--cyan) 100%) !important;
 }
@@ -1103,21 +1099,6 @@ body[data-project-page] .project-intro {
     radial-gradient(circle at 86% 20%, rgba(0, 229, 255, 0.055), transparent 30%),
     var(--bg);
   overflow: hidden;
-}
-
-body[data-project-page] .project-intro::before {
-  content: "PROJECT CONTEXT";
-  position: absolute;
-  top: 32px;
-  right: 80px;
-  z-index: -1;
-  color: rgba(0, 229, 255, 0.06);
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(54px, 8vw, 112px);
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  line-height: 0.8;
-  white-space: nowrap;
 }
 
 
@@ -1625,7 +1606,7 @@ nav.nav-open .nav-menu-toggle {
 
 @media (max-width: 760px) {
   :root {
-    --section-pad-x: 24px;
+    --section-pad-x: var(--page-gutter);
     --chrome-pad-x: 20px;
   }
 
@@ -1635,7 +1616,7 @@ nav.nav-open .nav-menu-toggle {
 
   nav {
     min-height: 64px !important;
-    padding: 12px 20px !important;
+    padding: 12px var(--page-gutter) !important;
     gap: 10px !important;
   }
 
@@ -1660,7 +1641,8 @@ nav.nav-open .nav-menu-toggle {
     background: transparent !important;
     color: var(--white) !important;
     font-family: "JetBrains Mono", monospace;
-    font-size: 9px;
+    font-size: var(--cta-font-size);
+
     letter-spacing: 0.12em;
     text-transform: uppercase;
     transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
@@ -1672,7 +1654,7 @@ nav.nav-open .nav-menu-toggle {
 
   .nav-center {
     position: absolute !important;
-    inset: 100% 0 auto !important;
+    inset: 100% var(--page-gutter) auto !important;
     display: flex !important;
     visibility: hidden;
     opacity: 0;
@@ -1681,7 +1663,7 @@ nav.nav-open .nav-menu-toggle {
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 0 !important;
-    padding: 10px 20px 18px !important;
+    padding: 10px 0 18px !important;
     border-bottom: 1px solid var(--cyan-border);
     background: rgba(7, 7, 7, 0.98);
     -webkit-backdrop-filter: blur(18px);
@@ -1708,7 +1690,9 @@ nav.nav-open .nav-menu-toggle {
     min-height: 44px;
     align-items: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    font-size: 11px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    font-size: var(--type-mono) !important;
   }
 
   .nav-center .nav-link:last-child {
@@ -1862,11 +1846,11 @@ nav.nav-open .nav-menu-toggle {
   }
 
   .meta-label {
-    font-size: 9px !important;
+    font-size: var(--type-mono) !important;
   }
 
   .meta-value {
-    font-size: 15px !important;
+    font-size: var(--type-secondary) !important;
     overflow-wrap: anywhere;
   }
 
@@ -1877,11 +1861,11 @@ nav.nav-open .nav-menu-toggle {
   body:not([data-project-page]) .section,
   body:not([data-project-page]) .cta-section,
   .contact-main {
-    padding: 88px 24px !important;
+    padding: 88px var(--page-gutter) !important;
   }
 
   .divider {
-    margin-inline: 24px !important;
+    margin-inline: var(--page-gutter) !important;
   }
 
   .section-heading {
@@ -2069,7 +2053,7 @@ nav.nav-open .nav-menu-toggle {
   }
 
   .footer-stamp-sub {
-    font-size: 11px !important;
+    font-size: var(--text-small) !important;
     margin-top: 0 !important;
   }
 
@@ -2112,12 +2096,6 @@ nav.nav-open .nav-menu-toggle {
 
   .contact-action {
     width: 100%;
-  }
-
-  body[data-project-page] .project-intro::before {
-    top: 28px;
-    right: 24px;
-    font-size: 48px;
   }
 
   .wip-dialog-inner {
@@ -2393,7 +2371,7 @@ body[data-project-page] .section-stack {
 
 @media (max-width: 760px) {
   :root {
-    --section-pad-x: 24px;
+    --section-pad-x: var(--page-gutter);
     --chrome-pad-x: 16px;
   }
 
@@ -2416,8 +2394,8 @@ body[data-project-page] .section-stack {
 
   .nav-cta,
   .nav-menu-toggle {
-    min-height: 40px !important;
-    padding-inline: 12px !important;
+    min-height: var(--cta-height-compact) !important;
+    padding-inline: var(--cta-padding-x-compact) !important;
   }
 
   .nav-cta {
@@ -2436,10 +2414,6 @@ body[data-project-page] .section-stack {
     padding-bottom: var(--space-10) !important;
   }
 
-  body[data-project-page] .project-intro::before {
-    display: none !important;
-  }
-
   /* Top/left offsets belong only to the fixed About/Photos return link.
      Applying them to the in-flow hero link shifted it down/right on mobile. */
   .page-return {
@@ -2449,9 +2423,9 @@ body[data-project-page] .section-stack {
 
   .page-return {
     max-width: none !important;
-    min-height: 40px !important;
-    padding: 0 12px !important;
-    font-size: 9px !important;
+    min-height: var(--cta-height-compact) !important;
+    padding: 0 var(--cta-padding-x-compact) !important;
+    font-size: var(--cta-font-size) !important;
   }
 
   .case-nav {
@@ -2473,5 +2447,60 @@ body[data-project-page] .section-stack {
 @media (max-width: 760px) {
   .nav-cta {
     display: none !important;
+  }
+}
+
+/* ===== Page gutter token (2026-10-24): aligns the nav name / Menu button with the page content. =====
+   Case study pages define their own --page-gutter (inline) and override these values. */
+:root { --page-gutter: 80px; }
+@media (max-width: 1050px) { :root { --page-gutter: 56px; } }
+@media (max-width: 768px) { :root { --page-gutter: clamp(20px, 4.2vw, 80px); } }
+
+/* ==========================================================================
+   audit round 2026-10-31 — shared mobile additions (<=768 only).
+   Desktop rendering is untouched (all rules live inside this media query).
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* the CTA hover-sweep system hard-zeros min-height; mobile keeps the
+     48px default CTA height */
+  a[data-cta-hover].btn-primary,
+  a[data-cta-hover].section-more-link,
+  a[data-cta-hover].photo-view-more {
+    min-height: var(--cta-height) !important;
+  }
+
+  /* footer tiles are CTAs: default CTA size on mobile */
+  .footer-stamp {
+    min-height: var(--cta-height) !important;
+    padding: 7px var(--cta-padding-x) !important;
+  }
+
+  /* the nav brand name is an interactive link: 44px tap target */
+  .nav-brand {
+    min-height: var(--tap-min) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  /* footer mail line (about/photos ticket): >=44 tap target, 14px label */
+  .footer-ticket > a[href^="mailto:"] {
+    min-height: var(--tap-min) !important;
+    font-size: var(--type-secondary) !important;
+  }
+
+  /* Menu label stays visible and cyan on mobile (user note 2026-11-05) */
+  .nav-menu-toggle {
+    color: var(--cyan) !important;
+  }
+
+  /* nothing below 12px: last page-specific chips snapped to the mono standard */
+  .mission-arrow,
+  .anno,
+  .anno-pin,
+  .shop-comparison-count,
+  .ride-comparison-count,
+  .quote-attr,
+  .screens-stack-eyebrow {
+    font-size: var(--type-mono) !important;
   }
 }

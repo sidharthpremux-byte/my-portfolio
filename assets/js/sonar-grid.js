@@ -31,8 +31,10 @@
 
     var opts = Object.assign({}, DEFAULTS);
     if (window.matchMedia('(max-width: 768px)').matches) {
-      opts.baseOpacity = 0.05;
+      opts.baseOpacity = 0.10; /* 2x the previous 0.05 so the grid reads on small screens */
       opts.interactive = false;
+      /* weight the ping activity to the empty area below the CTA (keep-out mask still applies) */
+      opts.pingArea = [0.1, 0.55, 0.9, 0.94];
     }
     var rings = [];
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,6 +46,32 @@
     var seeded = false;
     var stroke = opts.color;
     var nextPing = performance.now() + opts.pingEvery * 1000;
+
+    var keepZone = host.querySelector('[data-sonar-keepout]');
+    var keepOut = null;
+    var FEATHER = 110;
+    function layoutKeepOut() {
+      if (!keepZone) { keepOut = null; return; }
+      var hr = host.getBoundingClientRect();
+      var kr = keepZone.getBoundingClientRect();
+      keepOut = {
+        x0: kr.left - hr.left,
+        y0: kr.top - hr.top,
+        x1: kr.right - hr.left,
+        y1: kr.bottom - hr.top,
+      };
+    }
+
+    function dotAlphaAt(cx, cy) {
+      if (!keepOut) return 1;
+      if (cx >= keepOut.x0 && cx <= keepOut.x1 && cy >= keepOut.y0 && cy <= keepOut.y1) return 0;
+      var dx = cx < keepOut.x0 ? keepOut.x0 - cx : cx > keepOut.x1 ? cx - keepOut.x1 : 0;
+      var dy = cy < keepOut.y0 ? keepOut.y0 - cy : cy > keepOut.y1 ? cy - keepOut.y1 : 0;
+      var dist = Math.hypot(dx, dy);
+      if (dist >= FEATHER) return 1;
+      var t = dist / FEATHER;
+      return t * t * (3 - 2 * t);
+    }
 
     function addRing(x, y, born) {
       rings.push({ x: x, y: y, born: born });
@@ -77,12 +105,14 @@
       var offsetY = (height - (rows - 1) * o.spacing) / 2;
 
       var hot = [];
-      ctx.globalAlpha = o.baseOpacity;
+      var faded = [];
       ctx.beginPath();
       for (var i = 0; i < cols; i++) {
         var cx = offsetX + i * o.spacing;
         for (var j = 0; j < rows; j++) {
           var cy = offsetY + j * o.spacing;
+          var f = dotAlphaAt(cx, cy);
+          if (f === 0) continue;
           var energy = 0;
           for (var n = 0; n < live.length; n++) {
             var r = live[n];
@@ -93,7 +123,9 @@
             var k = t * t * (3 - 2 * t) * r.fade;
             if (k > energy) energy = k;
           }
-          if (energy < 0.01) {
+          if (f < 0.999) {
+            faded.push(cx, cy, f, energy);
+          } else if (energy < 0.01) {
             ctx.moveTo(cx + o.dotRadius, cy);
             ctx.arc(cx, cy, o.dotRadius, 0, TAU);
           } else {
@@ -101,7 +133,25 @@
           }
         }
       }
+      ctx.fillStyle = stroke;
+      ctx.globalAlpha = o.baseOpacity;
       ctx.fill();
+      ctx.fillStyle = stroke;
+
+      for (var fd = 0; fd < faded.length; fd += 4) {
+        var fx = faded[fd], fye = faded[fd + 1], ff = faded[fd + 2], fe = faded[fd + 3];
+        if (fe < 0.01) {
+          ctx.globalAlpha = o.baseOpacity * ff;
+          ctx.beginPath();
+          ctx.arc(fx, fye, o.dotRadius, 0, TAU);
+          ctx.fill();
+        } else {
+          ctx.globalAlpha = (o.baseOpacity + (1 - o.baseOpacity) * fe) * ff;
+          ctx.beginPath();
+          ctx.arc(fx, fye, o.dotRadius * (1 + o.amplitude * fe), 0, TAU);
+          ctx.fill();
+        }
+      }
 
       for (var h = 0; h < hot.length; h += 3) {
         var e = hot[h + 2] || 0;
@@ -121,6 +171,7 @@
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layoutKeepOut();
       if (!seeded) {
         seeded = true;
         var area = opts.pingArea;
